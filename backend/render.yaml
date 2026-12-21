@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: royal-consultancy-api
+    runtime: python
+    pythonVersion: 3.12
+    buildCommand: pip install -r requirements.txt && alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./royal_consultancy.db
+      - key: CORS_ORIGINS
+        value: '["https://royal-consultancy.vercel.app", "http://localhost:3000", "http://localhost:4200"]'

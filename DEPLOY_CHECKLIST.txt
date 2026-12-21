@@ -1,0 +1,301 @@
+================================================================================
+                    ROYAL CONSULTANCY - DEPLOYMENT CHECKLIST
+================================================================================
+
+🎯 GOAL: Get your website live in 15 minutes
+
+⏱️ TOTAL TIME: ~15 minutes (mostly waiting for cloud platforms)
+   • Step 1: GitHub setup - 5 min
+   • Step 2: Vercel deploy - 3 min (+ 2-3 min wait)
+   • Step 3: Render deploy - 2 min (+ 3-5 min wait)
+   • Step 4: Connect & test - 3 min
+
+================================================================================
+                            BEFORE YOU START
+================================================================================
+
+☐ Have these ready:
+   ☐ GitHub account (create at https://github.com/signup if needed)
+   ☐ Vercel account (create at https://vercel.com/signup if needed)
+   ☐ Render account (create at https://render.com if needed)
+   ☐ Git installed on your computer (https://git-scm.com/download/win)
+   ☐ This project folder open
+
+================================================================================
+                        STEP 1: PUSH TO GITHUB (5 MIN)
+================================================================================
+
+☐ 1. Create new GitHub repo
+     • Go to https://github.com/new
+     • Name: "royal-consultancy"
+     • Description: "Multi-service consulting platform - Angular + FastAPI MVP"
+     • Click "Create repository"
+     • COPY the HTTPS URL (you'll need it next)
+
+☐ 2. Open PowerShell in project directory:
+     Right-click folder → "Open in Terminal"
+
+     OR manually:
+
+     Press Windows Key + R → type "powershell" → Enter
+     cd "C:\Users\mazahar.khansa\OneDrive - Perficient, Inc\Documents\Personal\Gemini\Projects\Claude - Project1\royal-consultancy"
+
+☐ 3. Run these commands (paste one at a time):
+
+     git config --global user.name "Your Name"
+     git config --global user.email "your.email@gmail.com"
+     git init
+     git add .
+     git commit -m "Royal Consultancy MVP - Production ready"
+     git branch -M main
+     git remote add origin https://github.com/YOUR-USERNAME/royal-consultancy.git
+     git push -u origin main
+
+     (Replace YOUR-USERNAME with your GitHub username!)
+
+☐ 4. If prompted for password:
+     ☐ Use GitHub Personal Access Token (not password):
+        • Go to https://github.com/settings/tokens
+        • Click "Generate new token (classic)"
+        • Select: repo, read:user
+        • Click "Generate token"
+        • Copy token
+        • Paste it when PowerShell asks for password
+        • Save token somewhere safe
+
+✅ STEP 1 COMPLETE - Code is on GitHub!
+
+================================================================================
+                   STEP 2: DEPLOY FRONTEND TO VERCEL (3 MIN)
+================================================================================
+
+☐ 1. Go to https://vercel.com/dashboard
+
+☐ 2. Click "Add New..." → "Project"
+
+☐ 3. Click "Import Git Repository"
+
+☐ 4. Paste your GitHub repo URL and click "Import"
+
+☐ 5. Configuration (use defaults, should auto-detect):
+     • Framework: Angular ✓
+     • Build Command: Keep default
+     • Install Command: npm ci
+     • Output Directory: dist/frontend
+
+☐ 6. Environment Variables: (Leave empty for MVP)
+
+☐ 7. Click "Deploy"
+
+⏳ WAIT 2-3 MINUTES for deployment to complete
+
+✅ When complete, you'll see:
+   "Congratulations! Your project has been successfully deployed"
+
+   SAVE THIS URL: https://royal-consultancy-xxxxx.vercel.app
+
+✅ STEP 2 COMPLETE - Frontend is LIVE!
+
+================================================================================
+                    STEP 3: DEPLOY BACKEND TO RENDER (5 MIN)
+================================================================================
+
+☐ 1. Go to https://render.com/dashboard
+
+☐ 2. Click "New +" → "Web Service"
+
+☐ 3. Click "Connect GitHub" and authorize Render
+
+☐ 4. Select your "royal-consultancy" repository
+
+☐ 5. Click "Connect"
+
+☐ 6. Fill in these settings:
+
+     Name: royal-consultancy-api
+     Environment: Python 3
+     Region: (choose closest to you)
+     Build Command:
+        pip install -r backend/requirements.txt && cd backend && alembic upgrade head
+     Start Command:
+        cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+☐ 7. Click "Advanced" and add these Environment Variables:
+
+     Variable 1:
+     Key: DATABASE_URL
+     Value: sqlite+aiosqlite:///./royal_consultancy.db
+
+     Variable 2:
+     Key: CORS_ORIGINS
+     Value: ["https://royal-consultancy-xxxxx.vercel.app", "http://localhost:3000", "http://localhost:4200"]
+
+     (Replace xxxxx with your Vercel URL from Step 2!)
+
+☐ 8. Click "Create Web Service"
+
+⏳ WAIT 3-5 MINUTES for deployment to complete
+
+✅ When complete, you'll see:
+   "Your service is live and ready!"
+
+   SAVE THIS URL: https://royal-consultancy-api.onrender.com
+
+✅ STEP 3 COMPLETE - Backend is LIVE!
+
+================================================================================
+                  STEP 4: CONNECT & VERIFY (3 MIN)
+================================================================================
+
+☐ 1. Update frontend API URL:
+     • Edit: frontend/src/environments/environment.prod.ts
+     • Change apiUrl to: https://royal-consultancy-api.onrender.com/api/v1
+     • Save file
+
+☐ 2. Push changes to GitHub:
+     git add frontend/src/environments/environment.prod.ts
+     git commit -m "Update backend API URL for production"
+     git push origin main
+
+☐ 3. Wait for Vercel to auto-redeploy (2-3 minutes)
+     • Go to https://vercel.com/dashboard
+     • Should show "Deployment successful"
+
+✅ STEP 4 COMPLETE - Connected!
+
+================================================================================
+                    STEP 5: TEST YOUR LIVE WEBSITE 🎉
+================================================================================
+
+☐ 1. Open your site:
+     https://royal-consultancy-xxxxx.vercel.app
+
+☐ 2. Click through pages:
+     ☐ Home page
+     ☐ Logistics page
+     ☐ Education page
+     ☐ Trainings page
+     ☐ Catering page
+     ☐ Construction page
+     ☐ HR & Recruitment page
+     ☐ Tax Filing page
+     ☐ Real Estate page
+     ☐ Contact page
+
+☐ 3. Test responsive design:
+     • Press F12 (open developer tools)
+     • Press Ctrl+Shift+M (mobile view)
+     • Check it looks good on phone width
+
+☐ 4. Submit contact form:
+     ☐ Go to Contact page
+     ☐ Fill out form with test data
+     ☐ Click "Send Message"
+     ☐ Should see success message
+
+☐ 5. Verify backend is working:
+     ☐ Go to: https://royal-consultancy-api.onrender.com/docs
+     ☐ You should see Swagger documentation
+     ☐ Click "GET /api/v1/enquiries"
+     ☐ Click "Try it out"
+     ☐ Click "Execute"
+     ☐ Should see your contact form submission!
+
+✅ ALL TESTS PASSED - WEBSITE IS LIVE! 🎉
+
+================================================================================
+                        YOUR LIVE WEBSITE URLS
+================================================================================
+
+📱 FRONTEND (Angular + Tailwind):
+   https://royal-consultancy-xxxxx.vercel.app
+   (Replace xxxxx with your Vercel subdomain)
+
+🔌 BACKEND API (FastAPI + Swagger):
+   https://royal-consultancy-api.onrender.com
+   (Or your actual Render URL)
+
+📚 SWAGGER DOCUMENTATION:
+   https://royal-consultancy-api.onrender.com/docs
+
+📊 RE-DOC DOCUMENTATION:
+   https://royal-consultancy-api.onrender.com/redoc
+
+================================================================================
+                        TROUBLESHOOTING
+================================================================================
+
+❌ Frontend deployment failed?
+   ✓ Check Vercel dashboard for error logs
+   ✓ Make sure package.json exists in frontend/
+   ✓ Try: npm install locally first
+
+❌ Backend deployment failed?
+   ✓ Check Render dashboard for error logs
+   ✓ Make sure requirements.txt exists in backend/
+   ✓ Check Python 3.12+ is selected
+
+❌ Contact form not working?
+   ✓ Check browser console (F12)
+   ✓ Wait 30 seconds (Render cold start)
+   ✓ Verify CORS_ORIGINS includes your Vercel URL
+
+❌ Getting "502 Bad Gateway"?
+   ✓ Render free tier is waking up
+   ✓ Wait 1-2 minutes and refresh
+   ✓ Upgrade to paid tier ($7/month) for always-on
+
+❌ API docs page blank?
+   ✓ Backend still starting
+   ✓ Wait 30 seconds and refresh
+   ✓ Check Render logs
+
+================================================================================
+                        IMPORTANT NOTES
+================================================================================
+
+⚠️ FREE TIER LIMITATIONS:
+   • Render: Goes to sleep after 15 min inactivity
+   • Means: First request takes 30-60 seconds to load
+   • Solution: Upgrade to paid ($7/month) or accept the delay
+
+✅ WHAT'S INCLUDED:
+   • Unlimited deployments on Vercel ✓
+   • Vercel never sleeps ✓
+   • Free HTTPS on both platforms ✓
+   • Auto-deploy on GitHub push ✓
+
+🔄 AUTO-DEPLOY:
+   • Push code to GitHub main branch
+   • Vercel/Render auto-deploy in 2-3 minutes
+   • No manual redeploy needed!
+
+================================================================================
+                    ✨ YOU'RE DONE! SHARE YOUR URLS! ✨
+================================================================================
+
+Share these with your team:
+
+Frontend (What users see):
+  https://royal-consultancy-xxxxx.vercel.app
+
+API Docs (For developers):
+  https://royal-consultancy-api.onrender.com/docs
+
+Admin Use (View submissions):
+  https://royal-consultancy-api.onrender.com/api/v1/enquiries
+
+================================================================================
+                        TIME BREAKDOWN
+================================================================================
+
+GitHub Setup:                5 minutes
+Vercel Deployment:          2 minutes (+ 2-3 min wait)
+Render Deployment:          2 minutes (+ 3-5 min wait)
+Connect & Test:             3 minutes
+                           ─────────
+TOTAL:                     ~15 minutes
+
+✅ Your website is now live and globally accessible! 🌍
+
+================================================================================
